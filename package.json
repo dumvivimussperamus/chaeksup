@@ -6,6 +6,7 @@
     "build": "node build.cjs",
     "test": "node --test --test-concurrency=2 tests/*.test.cjs",
     "serve": "python -m http.server 8612 --directory cloud/hosting",
+    "pages": "node tools/pages.cjs",
     "deploy": "node build.cjs && cd cloud && firebase deploy --only hosting,firestore"
   },
   "dependencies": {

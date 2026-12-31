@@ -2,7 +2,9 @@
 
 > 화면을 보며 따라 하는 자세한 안내: **[사용 설명서 바로 보기](https://dumvivimussperamus.github.io/chaeksup/)** (Firebase 연결, 책 정보 키 받기 포함)
 
-**바로 써 보기**: 초록색 **Code → Download ZIP**으로 받아 압축을 풀고 `dist/index.html`을 열면 됩니다(설치 없음).
+**바로 써 보기**: **[https://dumvivimussperamus.github.io/chaeksup/app/](https://dumvivimussperamus.github.io/chaeksup/app/)** 를 휴대폰이나 컴퓨터에서 열면 끝이에요(받을 것 없음). 홈 화면에 추가하면 앱처럼 열려요. 기록은 그 기기 안에만 저장되고, 가족 기기끼리 맞추려면 설명서 14장대로 우리 집 Firebase 주소를 만드세요.
+
+파일로 쓰려면 초록색 **Code → Download ZIP**으로 받아 압축을 풀고 `dist/index.html`을 열면 됩니다.
 설명서는 위 링크로 보거나, 받은 폴더의 `docs/사용설명서.html`을 브라우저로 여세요.
 
 아이 여럿의 **일정 · 공부 · 생활습관 · 독서 기록**을 한 화면에서 관리하는 웹앱입니다.
@@ -97,6 +99,10 @@ npm run serve # cloud/hosting 을 http://localhost:8612 로 보기
 - 그림은 `assets/themes/<테마>/bg.webp`(배경)와 `items.webp`(50종을 10×5 칸에 모은 그림)에 있어요.
 - 원본 그림(배경 `background.png` + `items/01-이름.png` … 50장)을 바꾸면 `python tools/themes.py <원본 폴더>`로 다시 만들어요(Pillow 필요).
 - 친구가 설 수 있는 땅의 범위와 비워 둘 곳(캐릭터 자리)은 `web/garden.js`의 `THEME_AREA`에 있어요.
+
+## 공개 앱(GitHub Pages) 다시 만들기
+
+코드를 고친 뒤 `npm run pages`를 실행하면 서버 없는 판을 `docs/app/`에 만들어요. 커밋하고 올리면 1~2분 뒤 공개 앱 주소에 반영돼요.
 
 ## 라이선스
 
