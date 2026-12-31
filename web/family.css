@@ -1,0 +1,66 @@
+/* 공개판: 가족 메인 화면, 아이별 카드, 일정 메모·연락처, 생활습관, 가족 설정 */
+.famhome{display:grid;gap:12px;padding-bottom:28px}
+.famhome .daynav{margin:0}
+.kiddot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--kc,#2f7d5b);flex:none}
+.kidcard{border-radius:20px;background:var(--kb,#fff);border:1px solid var(--line);border-top:5px solid var(--kc,#2f7d5b);padding:4px 14px 12px;display:grid;gap:8px}
+.kidhead{display:flex;align-items:center;gap:9px;width:100%;padding:10px 0 4px;font-size:19px;color:var(--ink);text-align:left}
+.kidhead b{font-weight:820;letter-spacing:-.5px}
+.sched{border-radius:14px;background:#f7f6ee;border-left:6px solid var(--bc,#ddd);padding:8px 10px;display:grid;gap:6px}
+.sched.now{background:#e3f2df;box-shadow:inset 0 0 0 2px var(--green)}
+.sched.next{background:#fdf1e6}
+.sched.past{opacity:.55}
+.sbody{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;color:var(--ink)}
+.sbody .grow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.sbody .grow small{flex-basis:100%}
+.stime{flex:none;min-width:94px;font-weight:760;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:4px;color:#20372d}
+.smemo{display:flex;gap:5px;align-items:flex-start;font-size:14px;color:#5b4a22;background:#fff8e1;border-radius:10px;padding:6px 8px;margin:0}
+.smemo svg{flex:none;margin-top:2px}
+.contacts{display:grid;gap:6px}
+.contact{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.contact b{font-size:14px;margin-right:auto}
+.cbtn{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:999px;background:var(--green);color:#fff;font-size:14px;font-weight:700;text-decoration:none}
+.cbtn+.cbtn{background:#3a6fb0}
+.kidacts{gap:6px;flex-wrap:wrap}
+.famhome-btn{margin:0 auto}
+.iconbtn.famhome{width:auto;padding:0 6px;gap:2px;display:inline-flex;align-items:center}
+.mark .kiddot{margin:0 4px 0 2px}
+.habits{display:flex;flex-wrap:wrap;gap:8px}
+.habit{display:inline-flex;align-items:center;gap:7px;padding:9px 14px 9px 10px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:16px;font-weight:650;color:var(--ink)}
+.habit.done{background:#dff0d8;border-color:#9ccb8f;color:var(--green)}
+.habrow input{flex:1;min-width:0}
+.kidrow input{flex:1;min-width:0}
+.tabrow{gap:8px;align-items:center;padding:4px 0}
+.tabrow.off{opacity:.5}
+.btimes{display:grid;gap:6px;margin:6px 0}
+.trow{display:flex;align-items:center;gap:6px}
+.trow b{width:22px}
+.trow input{flex:1;min-width:0}
+.crow{margin-bottom:6px}
+.phone.fz .main>*,.phone.fz .sheet>*,.phone.fz .nav>*,.phone.fz .foot>*,.phone.fz .toast{zoom:var(--fz)}
+.phone.fz .nav{overflow-x:auto}
+.kidname{font-weight:820;margin-right:8px;color:var(--ink)}
+#bform [hidden],.btimes[hidden],.trow[hidden]{display:none!important}
+.trow{display:grid;grid-template-columns:22px minmax(0,1fr) 10px minmax(0,1fr);gap:6px}
+.trow input{width:100%}
+.trow{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr);row-gap:2px}
+.trow b{grid-column:1/-1;width:auto;font-size:14px}
+.kidtheme{display:flex!important;align-items:center;margin:-4px 0 12px 22px;gap:8px;font-size:13px;color:var(--muted,#5f6b5a)}
+.kidtheme span{display:inline;margin:0;white-space:nowrap}
+.kidtheme select{flex:1;min-width:0}
+.themegrid .garden-tile svg{width:40px;height:40px}
+.themeland svg{aspect-ratio:400/123!important}
+.kidcolors{display:flex;align-items:flex-start;gap:8px;margin:0 0 10px 22px;font-size:13px;color:var(--mut)}
+.kidcolors>span{flex:none;width:40px;padding-top:7px}
+.kidcolors .swatches{flex:1;display:flex;flex-wrap:wrap;gap:6px}
+.kidcolors .swatch{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #c9cfc3;font-size:10px;color:#fff;text-shadow:0 0 2px #0008}
+.kidcolors .swatch.chosen{box-shadow:0 0 0 3px var(--ink)}
+.kidrow + .kidtheme{margin-top:-4px}
+.kidcolors .swatch.auto{width:auto;padding:0 9px;border-radius:999px;font-size:11px}
+/* 이 기기의 가족 홈 카드 모양 */
+.kidcard.plan .sched .stime{font-size:1.15em;font-weight:800}
+.kidcard.plan .contacts .cbtn{padding:8px 14px;font-size:1em}
+.kidcard .habline{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.92em}
+.kidcard .habline span{display:inline-flex;align-items:center;gap:4px;color:var(--mut,#6b7a72)}
+.kidcard .habline span.done{color:var(--green);font-weight:700}
+.kidcard .nextline{display:flex;align-items:center;gap:5px;margin:0}
+.kidcard.study .parts{margin:0}

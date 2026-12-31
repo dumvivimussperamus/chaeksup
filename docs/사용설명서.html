@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>책숲 사용 설명서</title>
+<style>
+:root{--ink:#1d302a;--mut:#5e6b65;--green:#155b43;--mint:#eaf3e6;--line:#e3e6dc;--paper:#fffef9;--warn:#fff4dc;--warnb:#e7c77a;--blue:#eaf2fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+a{color:#1f5fa8}
+header.top{background:var(--green);color:#fff;padding:40px 24px 32px}
+header.top h1{margin:0 auto;max-width:980px;font-size:34px}
+header.top p{margin:8px auto 0;max-width:980px;opacity:.9}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;padding:28px 24px 80px}
+nav.toc{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:15px;border-right:1px solid var(--line);padding-right:16px}
+nav.toc b{display:block;margin-bottom:6px}
+nav.toc a{display:block;padding:3px 0;color:var(--ink);text-decoration:none}
+nav.toc a:hover{color:var(--green);text-decoration:underline}
+main section{padding-top:12px;border-top:1px solid var(--line);margin-top:28px}
+main section:first-child{border:0;margin-top:0}
+h2{font-size:27px;margin:10px 0 8px;color:var(--green)}
+h3{font-size:20px;margin:26px 0 6px}
+.lead{color:var(--mut)}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+ol.steps>li{counter-increment:s;position:relative;padding:2px 0 14px 46px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px}
+.shot{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 6px;align-items:flex-start}
+figure{margin:0}
+figure img{display:block;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 18px #24402f1a;background:#fff}
+figure.phone img{width:250px}
+figure.web img{width:100%;max-width:760px;border-radius:10px}
+figcaption{font-size:14px;color:var(--mut);margin-top:6px;max-width:260px}
+figure.web figcaption{max-width:760px}
+.tip,.warn,.note{border-radius:14px;padding:12px 16px;margin:14px 0}
+.tip{background:var(--mint)}
+.warn{background:var(--warn);border:1px solid var(--warnb)}
+.note{background:var(--blue)}
+.tip b:first-child,.warn b:first-child,.note b:first-child{margin-right:4px}
+code,kbd{font-family:Consolas,"D2Coding",monospace;background:#f1f3ec;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.92em}
+pre{background:#1f2b26;color:#e8f1ea;border-radius:12px;padding:14px 16px;overflow:auto;font:15px/1.6 Consolas,"D2Coding",monospace}
+pre .c{color:#9fb8a9}
+.btn{display:inline-block;background:var(--green);color:#fff!important;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:700;margin:4px 6px 4px 0;font-size:15px}
+.btn.out{background:#fff;color:var(--green)!important;border:1.5px solid var(--green)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:16px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f4f6ef}
+/* Firebase 콘솔 그림 예시(실제 화면을 흉내 낸 그림) */
+.mock{border:1px solid #d7dbe0;border-radius:12px;background:#f8f9fa;max-width:760px;margin:12px 0 4px;overflow:hidden;font-family:Roboto,"Malgun Gothic",sans-serif;font-size:15px;color:#202124}
+.mock .bar{background:#fff;border-bottom:1px solid #e1e3e6;padding:10px 14px;display:flex;gap:10px;align-items:center;font-weight:600}
+.mock .bar i{width:20px;height:20px;border-radius:5px;background:linear-gradient(135deg,#ffca28,#ff8f00)}
+.mock .body{padding:18px;display:flex;gap:16px;flex-wrap:wrap}
+.mock .side{width:170px;background:#fff;border:1px solid #e1e3e6;border-radius:8px;padding:10px;font-size:14px;line-height:2}
+.mock .side .on{background:#e8f0fe;color:#1a73e8;border-radius:6px;padding:0 6px;font-weight:600}
+.mock .card{background:#fff;border:1px solid #e1e3e6;border-radius:10px;padding:16px;flex:1;min-width:260px}
+.mock .card h4{margin:0 0 10px;font-size:17px}
+.mock .field{border:1px solid #9aa0a6;border-radius:6px;padding:8px 10px;margin:6px 0 12px;background:#fff}
+.mock .field.focus{border:2px solid #1a73e8}
+.mock .pbtn{display:inline-block;background:#1a73e8;color:#fff;border-radius:6px;padding:7px 16px;font-weight:600;margin-top:6px}
+.mock .gbtn{display:inline-block;border:1px solid #dadce0;color:#1a73e8;border-radius:6px;padding:7px 16px;font-weight:600;margin-top:6px;margin-right:6px}
+.mock .newp{border:2px dashed #9aa0a6;border-radius:10px;width:200px;height:120px;display:grid;place-items:center;color:#1a73e8;font-weight:600;background:#fff}
+.mock .hl{outline:3px solid #f57c00;outline-offset:3px;border-radius:6px}
+.mock .radio{margin:4px 0}.mock .radio b{color:#1a73e8}
+.mocklabel{font-size:13px;color:#8a6d1e;background:#fff4dc;display:inline-block;border-radius:999px;padding:1px 10px;margin-top:4px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav.toc{position:static;max-height:none;border:0;border-bottom:1px solid var(--line);padding-bottom:12px}figure.phone img{width:210px}}
+@media print{nav.toc{display:none}.wrap{display:block}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>책숲 사용 설명서</h1>
+  <p>아이 여럿의 일정 · 공부 · 생활습관 · 독서 기록을 한 화면에서. 화면을 보면서 차례대로 따라 하세요.</p>
+</header>
+<div class="wrap">
+<nav class="toc" aria-label="차례">
+  <b>차례</b>
+  <a href="#about">1. 책숲은 무엇인가요</a>
+  <a href="#ready">2. 준비물</a>
+  <a href="#first">3. 처음 열기 (기기 하나)</a>
+  <a href="#kids">4. 아이 추가 · 모으기 · 색</a>
+  <a href="#home">5. 가족 홈</a>
+  <a href="#sched">6. 일정 넣기</a>
+  <a href="#special">7. 특별 일정 · 하루만 변경</a>
+  <a href="#kidscreen">8. 아이 화면</a>
+  <a href="#collect">9. 모으기와 도감</a>
+  <a href="#habit">10. 생활습관</a>
+  <a href="#tabs">11. 탭 순서 · 글자 크기</a>
+  <a href="#device">11-1. 휴대폰마다 다른 화면</a>
+  <a href="#pin">12. 부모 번호와 아이용</a>
+  <a href="#backup">13. 백업과 복원</a>
+  <a href="#firebase">14. 가족 기기 연결 (Firebase)</a>
+  <a href="#homescreen">15. 휴대폰 홈 화면에 추가</a>
+  <a href="#keys">16. 책 정보 키 받기 (선택)</a>
+  <a href="#faq">17. 자주 묻는 질문</a>
+</nav>
+<main>
+
+<section id="about">
+<h2>1. 책숲은 무엇인가요</h2>
+<p>책숲은 아이마다 <b>그날 일정</b>(학원 · 특별 일정 · 연락처), <b>공부</b>(문제집 진도 · 할당량), <b>생활습관</b>(양치하기 같은 매일 체크), <b>독서 기록</b>을 관리하는 웹앱이에요. 휴대폰 · 태블릿 · 컴퓨터의 인터넷 브라우저에서 열고, 홈 화면에 추가하면 앱처럼 써요.</p>
+<table>
+<tr><th>쓰는 방법</th><th>할 일</th><th>이럴 때</th></tr>
+<tr><td><b>기기 하나로</b></td><td>파일을 열기만 하면 끝 (<a href="#first">3장</a>)</td><td>부모 휴대폰 한 대로만 볼 때</td></tr>
+<tr><td><b>가족 기기끼리 맞추기</b></td><td>내 Firebase 프로젝트를 한 번 만들기 (<a href="#firebase">14장</a>, 약 30분)</td><td>엄마 · 아빠 · 아이 · 할머니 할아버지 기기가 같은 기록을 볼 때</td></tr>
+</table>
+<p class="tip"><b>예시</b> 이 설명서의 화면은 예시 아이 <b>도롱치</b>(공룡 언덕 모으기)와 <b>동생</b>(산호 바다 모으기)로 찍었어요. 도서관 이름은 ○○도서관으로 가렸고, 전화번호는 모두 가짜 번호예요.</p>
+</section>
+
+<section id="ready">
+<h2>2. 준비물</h2>
+<ul>
+  <li><b>기기 하나로만 쓸 때:</b> 책숲 파일(<code>dist/index.html</code>)과 인터넷 브라우저(크롬, 사파리, 엣지)만 있으면 돼요.</li>
+  <li><b>가족 기기끼리 맞출 때:</b> 컴퓨터(윈도우 또는 맥), 구글 계정, <a href="https://nodejs.org/ko/download" target="_blank" rel="noopener">Node.js</a>(무료)가 필요해요.</li>
+</ul>
+<h3>책숲 파일 받기</h3>
+<ol class="steps">
+  <li><a href="https://github.com/dumvivimussperamus/chaeksup" target="_blank" rel="noopener">책숲 GitHub 저장소</a>에서 초록색 <b>Code</b> 단추 → <b>Download ZIP</b>을 눌러 받아요.</li>
+  <li>받은 ZIP 파일을 마우스 오른쪽 단추로 눌러 <b>압축 풀기</b>를 해요. 예: <code>문서\책숲</code></li>
+  <li>폴더 안의 <code>dist\index.html</code>을 두 번 누르면 바로 열려요. <code>dist</code> 폴더가 없으면 <a href="#firebase-cli">14-3</a>의 <code>npm run build</code>를 먼저 해 주세요.</li>
+</ol>
+</section>
+
+<section id="first">
+<h2>3. 처음 열기 (기기 하나)</h2>
+<div class="shot">
+  <figure class="phone"><img src="img/01-start.png" alt="처음 연 화면: 아이를 먼저 추가해 주세요"><figcaption>처음 연 화면. <b>아이 추가하기</b>를 눌러요.</figcaption></figure>
+</div>
+<p>기록은 지금 쓰는 <b>그 브라우저 안</b>에 저장돼요. 인터넷이 없어도 쓸 수 있어요. 다른 기기와 함께 보려면 <a href="#firebase">14장</a>을 따라 하세요.</p>
+<p class="warn"><b>주의</b> 브라우저의 "인터넷 사용 기록 삭제"에서 <b>쿠키 및 사이트 데이터</b>를 지우면 책숲 기록도 함께 지워져요. 가끔 <a href="#backup">가족 전체 백업</a>을 해 두세요.</p>
+</section>
+
+<section id="kids">
+<h2>4. 아이 추가 · 모으기 · 색</h2>
+<p>오른쪽 위 <b>가족 설정</b>(슬라이더 모양 단추)을 눌러요.</p>
+<div class="shot">
+  <figure class="phone"><img src="img/02-settings-kids.png" alt="가족 설정: 아이 별명, 모으기 테마, 중심색, 배경"><figcaption>아이마다 별명 · 모으기 · 중심색 · 배경을 정해요.</figcaption></figure>
+</div>
+<ol class="steps">
+  <li><b>새 아이 별명</b> 칸에 별명을 쓰고 <b>아이 추가</b>를 눌러요. 아이가 여럿이면 반복해요. 순서는 ↑ ↓, 지우기는 휴지통이에요.</li>
+  <li><b>모으기</b>: 책을 읽으면 하나씩 늘어나는 친구를 골라요. 책숲(나무와 꽃) · 산호 바다(물고기) · 공룡 언덕(공룡) · 풀잎 곤충 마을(곤충) · 공주님의 성 정원(공주님) · 로봇 발명 마을(로봇) · 언덕길 자동차 마을(자동차).</li>
+  <li><b>중심색 · 배경</b>: 처음에는 고른 테마에 맞는 색(<b>기본</b>)이에요. 두 아이가 같은 테마를 고르면 색도 같아지니, 한 아이의 중심색이나 배경을 다른 동그라미로 바꿔 주세요. 아이 화면의 단추 · 강조 글씨와 바탕색, 가족 홈 카드 색이 바뀌어요.</li>
+  <li>맨 아래 <b>저장</b>을 눌러요.</li>
+</ol>
+</section>
+
+<section id="home">
+<h2>5. 가족 홈</h2>
+<div class="shot">
+  <figure class="phone"><img src="img/03-home.png" alt="가족 홈: 아이별 카드에 오늘 일정"><figcaption>아이마다 카드 한 장. 그날 일정과 메모, 연락처가 보여요.</figcaption></figure>
+  <figure class="phone"><img src="img/04-home-tomorrow.png" alt="내일 일정 미리 보기"><figcaption>‹ › 로 어제 · 내일 일정을 봐요. <b>오늘로</b>를 누르면 돌아와요.</figcaption></figure>
+</div>
+<ul>
+  <li>오늘은 지금 하는 일정에 <b>지금</b>, 다음 일정에 <b>다음</b> 표시가 붙어요.</li>
+  <li>연락처의 <b>전화</b> · <b>문자</b>를 누르면 휴대폰에서 바로 전화를 걸거나 문자를 보낼 수 있어요(컴퓨터에서는 연결된 앱이 열려요).</li>
+  <li>아이 이름을 누르면 그 아이 화면(<a href="#kidscreen">8장</a>)으로 들어가요. 왼쪽 위 <b>집 모양</b> 단추로 가족 홈에 돌아와요.</li>
+  <li>날짜 가운데 달력 그림을 누르면 원하는 날로 바로 가요.</li>
+</ul>
+</section>
+
+<section id="sched">
+<h2>6. 일정 넣기</h2>
+<p>가족 홈 아이 카드의 <b>+ 일정</b>, 또는 아이 화면의 <b>일정</b> 탭에서 넣어요. 이미 있는 일정을 누르면 고칠 수 있어요.</p>
+<div class="shot">
+  <figure class="phone"><img src="img/07-blk-edit.png" alt="일정 고치기 화면 위쪽"><figcaption>종류 · 이름 · 색을 정해요. 학원 이름은 바로 써도 돼요.</figcaption></figure>
+  <figure class="phone"><img src="img/08-blk-days.png" alt="요일마다 시간이 달라요"><figcaption>"요일마다 시간이 달라요"를 켜면 요일별 시각을 따로 정해요.</figcaption></figure>
+  <figure class="phone"><img src="img/09-blk-contacts.png" alt="메모와 연락처"><figcaption>메모와 연락처(여러 개)를 넣어요.</figcaption></figure>
+</div>
+<ol class="steps">
+  <li><b>종류</b>: 학원 · 학교 · 공부 · 자유 활동 · 생활 · 특별 일정 중에 골라요.</li>
+  <li><b>이름</b>: 예) 영어 학원. 처음 쓴 학원 이름은 다음부터 목록에 떠요.</li>
+  <li><b>반복 요일</b>을 눌러 골라요. 예) 월 · 화 · 목.</li>
+  <li>같은 학원이 요일마다 시간이 다르면 <b>요일마다 시간이 달라요</b>에 체크하고, 월 15:00–16:30, 화 16:00–17:30처럼 따로 적어요.</li>
+  <li><b>반복 기간</b>(선택): 방학 동안만 다니는 곳이면 시작 · 끝 날짜를 적어요. 비우면 계속 반복해요.</li>
+  <li><b>메모</b>(선택): 예) 학교 앞 13:40 픽업</li>
+  <li><b>연락처</b>(선택): 이름과 전화번호. <b>+ 연락처</b>로 여러 개 넣어요. 예) 학원 차량 기사님 010-…</li>
+  <li><b>저장</b>(또는 <b>앞으로 모두</b>)을 눌러요.</li>
+</ol>
+</section>
+
+<section id="special">
+<h2>7. 특별 일정 · 하루만 변경</h2>
+<div class="shot">
+  <figure class="phone"><img src="img/10-special.png" alt="특별 일정 추가"><figcaption><b>특별 일정</b>: 그날 하루만 있는 일정.</figcaption></figure>
+</div>
+<h3>특별 일정 (생신 · 도서관 수업처럼 그날만)</h3>
+<ol class="steps">
+  <li>가족 홈 아이 카드의 <b>특별 일정</b>을 눌러요. 가족 홈에서 보고 있는 날짜로 정해져요.</li>
+  <li>이름을 써요. 예) 할아버지 생신, 도서관 수업</li>
+  <li>시간이 없는 일정은 <b>하루 종일</b>에 체크해요. 도서관 수업처럼 시간이 있으면 시작 · 끝을 적어요.</li>
+</ol>
+<h3>하루만 변경 (휴강 · 보강)</h3>
+<ul>
+  <li>반복 일정을 누르면 아래에 <b>이번만 바꾸기</b> · <b>앞으로 모두</b> · <b>이번만 지우기</b> · <b>모두 지우기</b>가 있어요.</li>
+  <li><b>휴강:</b> 그날 일정을 눌러 <b>이번만 지우기</b>.</li>
+  <li><b>시간 변경 · 보강:</b> 시간을 고친 뒤 <b>이번만 바꾸기</b>. 다른 날 보강이면 그 날짜에 특별 일정이나 "이 날 한 번만" 일정을 넣어요.</li>
+</ul>
+</section>
+
+<section id="kidscreen">
+<h2>8. 아이 화면</h2>
+<div class="shot">
+  <figure class="phone"><img src="img/11-kid-today.png" alt="아이 화면 오늘"><figcaption><b>오늘</b>: 모으기 그림, 생활습관, 독서, 자유 활동 시간 재기.</figcaption></figure>
+  <figure class="phone"><img src="img/12-kid-plan.png" alt="아이 화면 일정 주간표"><figcaption><b>일정</b>: 주간표. 블록을 끌어 시간을 옮기고, 눌러서 고쳐요.</figcaption></figure>
+</div>
+<ul>
+  <li>아래 탭: 오늘 · 공부 · 독서 · 일정 · 달력 · 기록. 순서와 숨기기는 <a href="#tabs">11장</a>에서 바꿔요.</li>
+  <li><b>공부</b>: 문제집을 추가하고 진도를 기록해요. 요일별 할당량은 아이 화면 오른쪽 위 설정에서 정해요.</li>
+  <li><b>독서</b>: 읽은 책을 기록하고, 빌린 책의 대여 · 반납을 관리해요. 추천도서 목록도 여기 있어요.</li>
+  <li>일정 탭의 <b>잠그기</b>를 누르면 아이가 실수로 일정을 옮기지 못해요.</li>
+</ul>
+</section>
+
+<section id="collect">
+<h2>9. 모으기와 도감</h2>
+<div class="shot">
+  <figure class="phone"><img src="img/13-collection.png" alt="모으기 화면"><figcaption>읽은 책 10권, 다 푼 문제집 1권마다 하나씩 늘어나요.</figcaption></figure>
+  <figure class="phone"><img src="img/14-collection-book.png" alt="도감"><figcaption>도감: 만난 친구는 이름과 그림, 못 만난 친구는 "?"</figcaption></figure>
+</div>
+<p>오늘 화면 그림 위의 "지금까지 …마리 모으는 중"을 누르면 열려요. 친구들은 왼쪽 · 오른쪽에 섞여 놓이고, 보는 방향도 섞여요. 테마를 바꿔도 모은 수는 그대로예요.</p>
+</section>
+
+<section id="habit">
+<h2>10. 생활습관</h2>
+<div class="shot">
+  <figure class="phone"><img src="img/16-habits-manage.png" alt="공부 탭의 생활습관 정하기"><figcaption><b>공부</b> 탭 위쪽에서 습관을 정해요.</figcaption></figure>
+  <figure class="phone"><img src="img/15-habits-today.png" alt="오늘 화면의 생활습관 체크"><figcaption><b>오늘</b> 화면에서 아이가 체크해요.</figcaption></figure>
+</div>
+<ol class="steps">
+  <li>아이 화면 → <b>공부</b> 탭 → <b>생활습관</b>에서 새 습관을 쓰거나 추천 단추(+ 책상 정리, + 일찍 자기 …)를 눌러요.</li>
+  <li>아이가 <b>오늘</b> 화면에서 다 한 습관을 눌러 체크해요.</li>
+  <li>가족 홈 카드에 "생활습관 1/3"처럼 보여요. 문제집이 없는 어린아이는 공부 칸 없이 습관만 보여요.</li>
+</ol>
+</section>
+
+<section id="tabs">
+<h2>11. 탭 순서 · 글자 크기</h2>
+<div class="shot">
+  <figure class="phone"><img src="img/05-settings-tabs.png" alt="탭 순서와 글자 크기"><figcaption>가족 설정 → 아이 화면 탭 순서, 글자 크기.</figcaption></figure>
+  <figure class="phone"><img src="img/17-font-big.png" alt="글자 크게"><figcaption>글자 크기 "더 크게". 할머니 할아버지 기기에 좋아요.</figcaption></figure>
+</div>
+<ul>
+  <li><b>탭 순서:</b> ↑ ↓ 로 옮기고, <b>보임/숨김</b>으로 안 쓰는 탭을 숨겨요. 맨 앞 탭이 아이 이름을 눌렀을 때 처음 열리는 화면이에요(예: 일정 관리가 먼저인 가족은 일정을 맨 위로).</li>
+  <li><b>글자 크기:</b> 가족 홈 위쪽 <b>T 보통</b> 단추를 누를 때마다 바뀌어요(작게 → 보통 → 크게 → 더 크게 → 아주 크게). 가족 설정에서도 고를 수 있어요. 글자 크기는 <b>기기마다 따로</b> 저장돼요. 할머니 할아버지 휴대폰만 크게 하고, 부모 휴대폰은 보통으로 둘 수 있어요.</li>
+</ul>
+</section>
+
+<section id="device">
+<h2>11-1. 휴대폰마다 다른 화면 (이 기기만)</h2>
+<p>기록은 가족 모두 같지만, <b>화면 모양은 휴대폰마다</b> 다르게 할 수 있어요. 예) 엄마 휴대폰은 공부가 먼저, 할아버지 휴대폰은 픽업 일정이 먼저.</p>
+<div class="shot">
+  <figure class="phone"><img src="img/22-settings-device.png" alt="이 기기만 설정"><figcaption>가족 설정 → 탭 순서 아래 "이 기기…" 항목들</figcaption></figure>
+  <figure class="phone"><img src="img/23-home-plan.png" alt="일정 중심 카드"><figcaption><b>일정 중심</b>: 시간 · 메모 · 전화 단추를 크게 (할아버지 휴대폰 예시)</figcaption></figure>
+  <figure class="phone"><img src="img/24-home-study.png" alt="공부 중심 카드"><figcaption><b>공부 중심</b>: 할당량과 생활습관 먼저, 일정은 다음 것 한 줄</figcaption></figure>
+</div>
+<ol class="steps">
+  <li>바꾸고 싶은 <b>그 휴대폰에서</b> 가족 설정을 열어요.</li>
+  <li><b>이 기기만 따로 정하기</b>를 누르면, 그 휴대폰의 탭 순서를 따로 바꿀 수 있어요. 제목 옆에 "이 기기만"이 붙어요. <b>가족 공통 순서로 돌아가기</b>를 누르면 원래대로예요.</li>
+  <li><b>이 기기에서 처음 열 화면</b>: 가족 홈, 또는 아이 이름(그 아이의 맨 앞 탭이 바로 열려요).</li>
+  <li><b>이 기기의 가족 홈 카드</b>: 일정 + 습관(기본) · 일정 중심 · 공부 중심.</li>
+  <li><b>이 기기의 가족 홈에 보일 아이</b>: 한 아이만 데리러 가시는 분은 그 아이만 보이게 해요.</li>
+</ol>
+<p class="tip"><b>알아 두세요</b> 이 설정과 글자 크기는 그 휴대폰 브라우저에만 저장돼요. 다른 기기로 동기화되지 않고, 백업 파일에도 들어가지 않아요. 브라우저 데이터를 지우면 가족 공통 설정으로 돌아가요.</p>
+</section>
+
+<section id="pin">
+<h2>12. 부모 번호와 아이용</h2>
+<div class="shot">
+  <figure class="phone"><img src="img/18-kidmode.png" alt="아이용 화면"><figcaption>아이용: 추가 · 지우기 단추가 숨고, 일정은 보기만 해요.</figcaption></figure>
+</div>
+<ol class="steps">
+  <li>가족 설정 → <b>부모 접근 번호 정하기</b>에 숫자 4~8자리를 쓰고 저장해요.</li>
+  <li>아이 기기에서 가족 홈 위쪽 <b>아이용</b>을 누르면 아이 모드가 돼요.</li>
+  <li>설정 · 지우기 · 일정 고치기를 누르면 부모 번호를 물어요. 위쪽 <b>부모</b> 단추로 부모 모드로 돌아와요.</li>
+</ol>
+<p class="warn"><b>주의</b> 부모 번호는 아이 앞에서 입력하지 마세요. 번호를 잊으면 가족 설정에서 새로 정할 수 있지만, 아이 기기에서는 부모 모드로 들어가야 해요.</p>
+</section>
+
+<section id="backup">
+<h2>13. 백업과 복원</h2>
+<div class="shot">
+  <figure class="phone"><img src="img/06-settings-data.png" alt="가족 전체 백업 파일 저장"><figcaption>가족 설정 맨 아래 <b>데이터</b>.</figcaption></figure>
+</div>
+<ul>
+  <li><b>가족 전체 백업 파일 저장:</b> 모든 아이의 기록과 가족 설정을 파일 하나(<code>책숲 백업 2026-12-31.json</code>)로 받아요. 메일이나 클라우드 드라이브에 보관해 두세요.</li>
+  <li><b>백업 파일로 복원:</b> 백업 파일을 고르면 지금 기록을 그 파일 내용으로 바꿔요. 복원 전에 지금 기록을 먼저 백업하세요.</li>
+  <li>기기를 바꿀 때: 옛 기기에서 백업 → 새 기기에서 복원. 또는 <a href="#firebase">가족 기기 연결</a>을 쓰면 자동으로 넘어가요.</li>
+</ul>
+</section>
+
+<section id="firebase">
+<h2>14. 가족 기기 연결 (Firebase)</h2>
+<p class="lead">가족 기기끼리 기록을 맞추려면 <b>우리 집만의 동기화 서버</b>가 필요해요. 구글의 무료 서비스 <b>Firebase</b>로 만들어요. 한 번만 하면 되고, 약 30분 걸려요.</p>
+<div class="note"><b>안심하세요</b> 기록은 각 기기에서 <b>암호화한 뒤</b> 서버에 올라가요. 서버(Firebase 관리자 포함)도 내용을 읽을 수 없어요. 서버는 각 가정이 자기 구글 계정으로 직접 만들어서, 다른 가정과 섞이지 않아요. 무료 요금제(Spark)로 충분해요.</div>
+<figure class="web"><img src="img/web/fb-pricing.png" alt="Firebase 요금제 페이지"><figcaption>Firebase 요금제 안내 페이지. 무료(Spark, No-cost) 요금제로 시작해요. <a href="https://firebase.google.com/pricing?hl=ko" target="_blank" rel="noopener">요금제 보기</a></figcaption></figure>
+
+<h3 id="firebase-1">14-1. Firebase 프로젝트 만들기</h3>
+<p><a class="btn" href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase 콘솔 열기</a><a class="btn out" href="https://firebase.google.com/docs/web/setup?hl=ko" target="_blank" rel="noopener">공식 안내(프로젝트 만들기)</a></p>
+<figure class="web"><img src="img/web/fb-home.png" alt="Firebase 첫 페이지"><figcaption>Firebase 첫 페이지(<a href="https://firebase.google.com/?hl=ko" target="_blank" rel="noopener">firebase.google.com</a>). 오른쪽 위 <b>콘솔로 이동</b>을 누르고 구글 계정으로 로그인해요.</figcaption></figure>
+<div class="mock" role="img" aria-label="Firebase 콘솔 첫 화면 그림 예시: 프로젝트 만들기 카드">
+  <div class="bar"><i></i>Firebase</div>
+  <div class="body"><div><div style="font-size:20px;margin-bottom:10px">안녕하세요. 시작해 볼까요?</div><div class="newp hl">+ Firebase 프로젝트 만들기</div></div></div>
+</div>
+<span class="mocklabel">그림 예시 · 실제 콘솔 화면은 조금 다를 수 있어요</span>
+<ol class="steps">
+  <li><b>Firebase 프로젝트 만들기</b>(또는 "프로젝트 추가")를 눌러요.</li>
+  <li><b>프로젝트 이름</b>을 써요. 예) <code>our-forest</code>. 아래에 <b>프로젝트 ID</b>가 만들어져요(예: <code>our-forest-1234</code>). <b>이 ID를 메모해 두세요.</b> 나중에 꼭 필요해요.</li>
+  <li>약관에 동의하고 <b>계속</b>. Gemini(AI 도우미) 사용 여부는 꺼도 돼요.</li>
+  <li><b>Google 애널리틱스</b>는 책숲에 필요 없어요. 끄고 <b>프로젝트 만들기</b>를 눌러요.</li>
+  <li>"새 프로젝트가 준비되었습니다"가 나오면 <b>계속</b>.</li>
+</ol>
+<div class="mock" role="img" aria-label="프로젝트 이름 입력 그림 예시">
+  <div class="bar"><i></i>Firebase 프로젝트 만들기</div>
+  <div class="body"><div class="card"><h4>프로젝트 이름 입력</h4><div class="field focus">our-forest</div><div style="font-size:13px;color:#5f6368">프로젝트 ID: <b class="hl">our-forest-1234</b> ✎</div><div class="pbtn">계속</div></div></div>
+</div>
+<span class="mocklabel">그림 예시</span>
+
+<h3 id="firebase-2">14-2. Firestore 데이터베이스 만들기</h3>
+<p><a class="btn out" href="https://firebase.google.com/docs/firestore/quickstart?hl=ko" target="_blank" rel="noopener">공식 안내(Firestore 시작하기)</a></p>
+<ol class="steps">
+  <li>콘솔 왼쪽 메뉴에서 <b>빌드</b>(또는 "데이터베이스 및 스토리지") → <b>Firestore Database</b>를 눌러요.</li>
+  <li><b>데이터베이스 만들기</b>를 눌러요. 버전을 물으면 <b>Standard</b>를 골라요.</li>
+  <li><b>위치</b>: <code>asia-northeast3 (Seoul)</code>을 권해요. <b>위치는 나중에 바꿀 수 없어요.</b></li>
+  <li><b>프로덕션 모드에서 시작</b>을 고르고 <b>만들기</b>. 보안 규칙은 책숲이 배포할 때 알맞게 바꿔 줘요(<code>cloud/firestore.rules</code>).</li>
+</ol>
+<div class="mock" role="img" aria-label="Firestore 데이터베이스 만들기 그림 예시">
+  <div class="bar"><i></i>our-forest · Firestore Database</div>
+  <div class="body">
+    <div class="side">프로젝트 개요<br>빌드 ▾<br><span class="on">Firestore Database</span><br>Hosting<br>Authentication</div>
+    <div class="card"><h4>데이터베이스 만들기</h4>
+      <div>위치</div><div class="field hl">asia-northeast3 (Seoul) ▾</div>
+      <div class="radio">◉ <b>프로덕션 모드에서 시작</b></div><div class="radio">○ 테스트 모드에서 시작</div>
+      <div class="pbtn">만들기</div></div>
+  </div>
+</div>
+<span class="mocklabel">그림 예시</span>
+<figure class="web"><img src="img/web/fb-firestore.png" alt="Firestore 시작하기 공식 안내"><figcaption>공식 안내 페이지: Firestore 시작하기</figcaption></figure>
+
+<h3 id="firebase-3">14-3. Hosting(웹 주소) 켜기</h3>
+<p><a class="btn out" href="https://firebase.google.com/docs/hosting/quickstart?hl=ko" target="_blank" rel="noopener">공식 안내(Hosting 시작하기)</a></p>
+<ol class="steps">
+  <li>왼쪽 메뉴 <b>빌드</b> → <b>Hosting</b> → <b>시작하기</b>를 눌러요.</li>
+  <li>안내 화면의 명령어는 따라 하지 않아도 돼요. 아래 14-4에서 책숲 방식으로 해요. <b>다음</b> → <b>콘솔로 이동</b>으로 끝내요.</li>
+  <li>우리 집 주소는 <code>https://프로젝트ID.web.app</code>이 돼요. 예) <code>https://our-forest-1234.web.app</code></li>
+</ol>
+<figure class="web"><img src="img/web/fb-hosting.png" alt="Firebase Hosting 시작하기 공식 안내"><figcaption>공식 안내 페이지: Firebase 호스팅 시작하기</figcaption></figure>
+
+<h3 id="firebase-cli">14-4. 컴퓨터에서 책숲 올리기</h3>
+<ol class="steps">
+  <li><b>Node.js 설치</b>: <a href="https://nodejs.org/ko/download" target="_blank" rel="noopener">nodejs.org</a>에서 <b>LTS</b> 버전을 받아 설치해요(다음 → 다음 → 설치).
+    <figure class="web"><img src="img/web/node.png" alt="Node.js 다운로드 페이지"><figcaption>Node.js 다운로드 페이지. 윈도우는 "Windows 설치 프로그램(.msi)"을 받아요.</figcaption></figure></li>
+  <li><b>명령 창 열기</b>: 책숲 폴더를 연 뒤, 주소 표시줄에 <code>cmd</code>라고 쓰고 Enter(윈도우). 맥은 "터미널"을 열고 <code>cd</code> 뒤에 책숲 폴더를 끌어다 놓고 Enter.</li>
+  <li><b>준비 명령</b>을 한 줄씩 입력하고 Enter를 눌러요.
+<pre><span class="c"># 책숲에 필요한 것 받기 (처음 한 번)</span>
+npm install
+<span class="c"># Firebase 명령 도구 설치 (처음 한 번)</span>
+npm install -g firebase-tools
+<span class="c"># 구글 계정으로 로그인 (브라우저가 열려요)</span>
+firebase login</pre>
+    <figure class="web"><img src="img/web/fb-cli.png" alt="Firebase CLI 공식 안내"><figcaption>공식 안내: <a href="https://firebase.google.com/docs/cli?hl=ko" target="_blank" rel="noopener">Firebase CLI 설치</a></figcaption></figure></li>
+  <li><b>프로젝트 ID 적기</b>: 책숲 폴더의 <code>cloud\config.json</code>을 메모장으로 열어 14-1에서 메모한 ID를 적고 저장해요.
+<pre>{ "firebaseProject": "our-forest-1234" }</pre></li>
+  <li><b>연결하고 올리기</b>:
+<pre>cd cloud
+firebase use --add our-forest-1234
+cd ..
+npm run deploy</pre>
+    "Deploy complete!"와 <code>Hosting URL: https://our-forest-1234.web.app</code>이 나오면 성공이에요.</li>
+</ol>
+<p class="tip"><b>다시 올릴 때</b> 책숲을 새 버전으로 바꾸면 책숲 폴더에서 <code>npm run deploy</code>만 다시 하면 돼요. 기록은 지워지지 않아요.</p>
+
+<h3>14-5. 첫 기기에서 연결 만들기, 가족 기기 초대하기</h3>
+<div class="shot">
+  <figure class="phone"><img src="img/20-pair-new.png" alt="새 연결 만들기"><figcaption>가족 설정 → <b>기기 연결 · 동기화</b> → <b>새 연결 만들기</b></figcaption></figure>
+  <figure class="phone"><img src="img/21-pair-connected.png" alt="연결된 화면과 초대 링크"><figcaption>연결되면 <b>초대 링크 보내기</b>로 가족에게 보내요.</figcaption></figure>
+  <figure class="phone"><img src="img/19-pair-noserver.png" alt="동기화 서버가 없을 때"><figcaption>이 화면이 나오면 아직 14-4가 안 된 거예요.</figcaption></figure>
+</div>
+<ol class="steps">
+  <li>기록이 가장 많은 기기(보통 부모 휴대폰)에서 우리 집 주소(<code>https://프로젝트ID.web.app</code>)를 열어요. 예전에 파일로 쓰던 기록이 있으면 먼저 <a href="#backup">백업</a>해서 이 주소에서 <b>복원</b>해요.</li>
+  <li>가족 설정 → <b>기기 연결 · 동기화</b> → <b>새 연결 만들기 (첫 기기)</b>.</li>
+  <li><b>초대 링크 보내기</b>(또는 링크 복사)로 가족 기기에 링크를 보내요. 카카오톡 "나에게 보내기"도 좋아요.</li>
+  <li>받은 기기에서 링크를 열면 같은 기록이 나와요. 이후에는 앱을 열 때와 기록을 바꿀 때 자동으로 맞춰져요.</li>
+</ol>
+<p class="warn"><b>꼭 지켜 주세요</b> 초대 링크와 연결 코드는 우리 집 기록을 여는 <b>열쇠</b>예요. 가족에게만 보내고, 단체방 · SNS · 화면 공유에 보이지 않게 하세요. 잃어버린 기기가 있으면 남은 기기에서 <b>이 기기 연결 해제</b> 후 <b>새 연결 만들기</b>로 새 열쇠를 만들고 다시 초대하세요.</p>
+<p class="note"><b>사용량 알림</b> Firebase 콘솔 → 톱니바퀴 → <b>사용량 및 결제</b>에서 알림을 켜 두면 안심이에요. 한 가족이 쓰는 양은 무료 한도보다 훨씬 적어요.</p>
+</section>
+
+<section id="homescreen">
+<h2>15. 휴대폰 홈 화면에 추가</h2>
+<table>
+<tr><th>안드로이드 (크롬)</th><th>아이폰 · 아이패드 (사파리)</th></tr>
+<tr><td><ol><li>우리 집 주소를 크롬으로 열어요.</li><li>오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>(또는 "앱 설치").</li><li>홈 화면의 책숲 아이콘으로 열어요.</li></ol></td>
+<td><ol><li>우리 집 주소를 사파리로 열어요.</li><li>아래 가운데 <b>공유</b>(네모에 화살표) → <b>홈 화면에 추가</b>.</li><li>홈 화면의 책숲 아이콘으로 열어요.</li></ol></td></tr>
+</table>
+<p class="tip"><b>새 버전</b> 다시 배포한 뒤에는 앱을 한 번 완전히 닫았다 열면 새 버전이 돼요.</p>
+</section>
+
+<section id="keys">
+<h2>16. 책 정보 키 받기 (선택)</h2>
+<p class="lead">책숲을 쓰는 데 <b>키는 필요 없어요.</b> 지금 책숲 화면에는 키를 넣는 칸이 없어요. 책 표지 · 서지 정보를 대량으로 찾거나, AI 도우미나 직접 만든 도구로 책 목록을 정리하고 싶은 분만 받으세요. 받은 키는 <b>비밀번호처럼</b> 다뤄요(GitHub · 단체방에 올리지 않기).</p>
+<table>
+<tr><th>서비스</th><th>무엇을 주나요</th><th>지금 받을 수 있나요</th></tr>
+<tr><td>YES24</td><td>—</td><td><b>일반인에게 공개된 API가 없어요.</b> 책숲은 YES24 검색 링크만 열어요. YES24 화면을 프로그램으로 긁어 오는 것은 하지 마세요.</td></tr>
+<tr><td>알라딘 OpenAPI</td><td>(예전) 도서 검색 · 표지</td><td><b>종료됨.</b> 신규 발급은 2026년 9월 4일, 기존 이용은 2026년 10월 30일에 끝났어요(알라딘 공지).</td></tr>
+<tr><td>국립중앙도서관 Open API</td><td>ISBN 서지정보, 소장자료 검색</td><td>회원가입 후 인증키 신청</td></tr>
+<tr><td>도서관 정보나루</td><td>공공도서관 장서 · 대출 · 인기 · 추천 도서</td><td>회원가입 후 인증키 신청(승인 필요)</td></tr>
+<tr><td>카카오 책 검색(Daum 검색)</td><td>제목 · ISBN으로 책 검색, 표지 주소</td><td>카카오 개발자 앱 만들고 REST API 키 사용</td></tr>
+</table>
+
+<h3>알라딘 OpenAPI 종료 공지</h3>
+<figure class="web"><img src="img/web/aladin.png" alt="알라딘 OpenAPI 서비스 종료 예정 공지"><figcaption>알라딘 OpenAPI 블로그의 종료 공지(<a href="https://blog.aladin.co.kr/openapi" target="_blank" rel="noopener">blog.aladin.co.kr/openapi</a>). 예전 안내서에 "알라딘 TTB 키 받기"가 있어도 지금은 쓸 수 없어요.</figcaption></figure>
+
+<h3>국립중앙도서관 Open API 키</h3>
+<p><a class="btn" href="https://www.nl.go.kr/NL/contents/N31101030700.do" target="_blank" rel="noopener">Open API 안내 열기</a><a class="btn out" href="https://www.nl.go.kr/seoji/" target="_blank" rel="noopener">ISBN 서지정보 유통지원시스템</a></p>
+<figure class="web"><img src="img/web/nl-openapi.png" alt="국립중앙도서관 Open API 페이지"><figcaption>국립중앙도서관 → 도서관 서비스 → 이용자 → Open API. <b>이용안내 · 인증키 신청/관리 · 활용방법</b> 탭이 있어요.</figcaption></figure>
+<ol class="steps">
+  <li>국립중앙도서관 누리집에 <b>회원가입</b>하고 로그인해요.</li>
+  <li>도서관 서비스 → 이용자 → <b>Open API</b> → <b>인증키 신청/관리</b>로 가요.</li>
+  <li>쓰려는 API(예: ISBN 서지정보, 소장자료)와 활용 목적(예: "가정용 독서 기록 정리")을 적어 신청해요.</li>
+  <li>발급된 인증키를 <b>인증키 신청/관리</b>에서 확인해요. 사용법은 <b>활용방법</b> 탭과 "Open API 가이드 다운받기"에 있어요.</li>
+</ol>
+<figure class="web"><img src="img/web/nl-seoji.png" alt="ISBN 서지정보 유통지원시스템"><figcaption>ISBN · ISSN 서지정보 유통지원시스템. 출판사용 메뉴가 많지만, 책 정보 API 안내도 여기서 이어져요.</figcaption></figure>
+
+<h3>도서관 정보나루 키</h3>
+<p><a class="btn" href="https://www.data4library.kr/apiUtilization" target="_blank" rel="noopener">Open API 활용방법 열기</a></p>
+<figure class="web"><img src="img/web/data4library.png" alt="도서관 정보나루 Open API 활용방법"><figcaption>도서관 정보나루 → 데이터 활용 → Open API 활용방법. 도서관별 장서 · 대출 조회, 인기대출도서, 추천도서 같은 API가 있어요.</figcaption></figure>
+<ol class="steps">
+  <li><a href="https://www.data4library.kr" target="_blank" rel="noopener">도서관 정보나루</a>에 회원가입하고 로그인해요.</li>
+  <li>마이페이지(또는 데이터 활용 메뉴)에서 <b>인증키 발급 신청</b>을 해요. 활용 목적을 적어요.</li>
+  <li>승인 메일 · 알림을 받은 뒤 마이페이지에서 인증키를 확인해요. 승인까지 시간이 걸릴 수 있어요.</li>
+  <li>각 API의 요청 주소와 항목은 <b>Open API 활용방법</b>의 항목을 펼치면 나와요. "API매뉴얼다운로드"도 있어요.</li>
+</ol>
+
+<h3>카카오 책 검색 REST API 키</h3>
+<p><a class="btn" href="https://developers.kakao.com/" target="_blank" rel="noopener">카카오 개발자 열기</a><a class="btn out" href="https://developers.kakao.com/docs/latest/ko/daum-search/dev-guide" target="_blank" rel="noopener">Daum 검색 API 안내</a></p>
+<figure class="web"><img src="img/web/kakao-book.png" alt="카카오 개발자 Daum 검색 REST API 안내"><figcaption>카카오 개발자 → 문서 → Daum 검색 → REST API. 오른쪽 목록의 <b>책 검색</b>을 봐요.</figcaption></figure>
+<ol class="steps">
+  <li>카카오 계정으로 <b>카카오 개발자</b>에 로그인해요(처음이면 개발자 등록 동의).</li>
+  <li><b>내 애플리케이션</b> → <b>애플리케이션 추가하기</b>: 앱 이름(예: 우리집 책숲)을 써요.</li>
+  <li>만든 앱의 <b>앱 키</b>에서 <b>REST API 키</b>를 복사해요.</li>
+  <li>책 검색은 요청할 때 <code>Authorization: KakaoAK REST_API_키</code>를 함께 보내요. 자세한 항목은 안내 문서의 "책 검색"에 있어요.</li>
+</ol>
+<p class="warn"><b>주의</b> 키를 웹 페이지 코드(공개 주소의 index.html)에 넣으면 누구나 볼 수 있어요. 키는 내 컴퓨터에서만 쓰는 도구나 AI 도우미에게 직접 알려 주는 방식으로만 쓰세요.</p>
+</section>
+
+<section id="faq">
+<h2>17. 자주 묻는 질문</h2>
+<h3>다른 기기에 기록이 안 넘어가요</h3>
+<ul>
+  <li>두 기기 모두 인터넷에 연결돼 있는지 확인하고, 가족 설정 → 기기 연결 · 동기화 → <b>지금 동기화</b>를 눌러요.</li>
+  <li>두 기기가 같은 주소(<code>https://프로젝트ID.web.app</code>)를 쓰는지 확인해요. 파일로 연 책숲은 동기화가 안 돼요.</li>
+  <li>그래도 안 되면 받은 쪽 기기에서 <b>이 기기 연결 해제</b> 후 초대 링크를 다시 열어요.</li>
+</ul>
+<h3><code>firebase</code> 명령을 찾을 수 없대요</h3>
+<p>Node.js 설치 후 명령 창을 <b>새로</b> 열어야 해요. 그래도 안 되면 <code>npm install -g firebase-tools</code>를 다시 해 주세요.</p>
+<h3>배포할 때 "permission denied" 또는 프로젝트를 못 찾는대요</h3>
+<p><code>firebase login</code>을 Firebase 프로젝트를 만든 그 구글 계정으로 했는지, <code>cloud\config.json</code>의 ID와 <code>firebase use --add</code>의 ID가 같은지 확인해요.</p>
+<h3>아이 기기에서 클로드 · 구글 계정에 로그인해야 하나요?</h3>
+<p>아니요. 아이 기기는 초대 링크만 열면 돼요. 계정 로그인은 14-4에서 <b>부모 컴퓨터 한 번</b>만 해요.</p>
+<h3>사진 · 백업 파일은 어디에 있나요?</h3>
+<p>백업 파일은 브라우저의 "다운로드" 폴더에 저장돼요. 휴대폰은 "내 파일 → 다운로드"(안드로이드) 또는 "파일 앱 → 다운로드"(아이폰)에서 찾을 수 있어요.</p>
+</section>
+
+</main>
+</div>
+</body>
+</html>
