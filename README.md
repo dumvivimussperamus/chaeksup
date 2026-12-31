@@ -97,3 +97,9 @@ npm run serve # cloud/hosting 을 http://localhost:8612 로 보기
 - 그림은 `assets/themes/<테마>/bg.webp`(배경)와 `items.webp`(50종을 10×5 칸에 모은 그림)에 있어요.
 - 원본 그림(배경 `background.png` + `items/01-이름.png` … 50장)을 바꾸면 `python tools/themes.py <원본 폴더>`로 다시 만들어요(Pillow 필요).
 - 친구가 설 수 있는 땅의 범위와 비워 둘 곳(캐릭터 자리)은 `web/garden.js`의 `THEME_AREA`에 있어요.
+
+## 라이선스
+
+[MIT](LICENSE). 누구나 자유롭게 쓰고 고치고 나눌 수 있어요(저작권 표시는 남겨 주세요).
+
+함께 들어 있는 것: Pretendard 글꼴은 SIL Open Font License([assets/Pretendard-LICENSE.txt](assets/Pretendard-LICENSE.txt)), 아이콘 Lucide(ISC)와 ExcelJS(MIT)의 라이선스는 빌드한 index.html 안에 함께 들어가요.
